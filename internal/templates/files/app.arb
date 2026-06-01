@@ -1,0 +1,15 @@
+{
+  "@@locale": "{{locale}}",
+  "appTitle": "Flutter Enterprise App",
+  "@appTitle": {
+    "description": "The application title"
+  },
+  "helloWorld": "Hello World!",
+  "@helloWorld": {
+    "description": "A generic greeting"
+  },
+  "welcomeMessage": "Welcome to the app",
+  "@welcomeMessage": {
+    "description": "Welcome message on home screen"
+  }
+}

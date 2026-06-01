@@ -1,0 +1,21 @@
+# Built binaries
+*.exe~
+*.exe.bak
+*.test.exe
+fs.exe
+scaffold_test.exe
+temp/
+
+# InnoSetup output
+*-setup.exe
+Output/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.sublime-*
+
+# OS
+Thumbs.db
+.DS_Store

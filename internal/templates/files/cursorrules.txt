@@ -1,0 +1,37 @@
+# 🏛️ Pragmatic Feature-First Architecture Rules
+
+## ⚠️ CRITICAL INSTRUCTIONS FOR AI AGENTS & DEVELOPERS
+You are working in a Pragmatic Feature-First Flutter project. You MUST STRICTLY adhere to the following rules. ANY deviation will be rejected.
+
+### 1. 🚫 WHAT IS STRICTLY FORBIDDEN (DO NOT DO THIS)
+- **NO UseCases:** Do not create UseCase classes for simple operations.
+- **NO Repository Interfaces (Abstract Classes):** Do not create abstract repositories unless explicitly required for a highly specific mocking scenario.
+- **NO Heavy Domain Layer:** Avoid over-engineering. Do not separate Entities and DTOs for simple API calls.
+- **NO Cross-Feature Imports:** A feature (e.g., `features/auth`) MUST NEVER import directly from another feature (e.g., `features/cattle`).
+
+### 2. ✅ ARCHITECTURE STRUCTURE
+- The app is divided into `app/`, `core/`, and `features/`.
+- Every feature must be 100% independent and follow this exact structure:
+  - `models/` (Data structures only)
+  - `repositories/` (Data fetching from Dio or Isar)
+  - `providers/` (State Management & Business Logic - Riverpod ONLY)
+  - `screens/` (Full page UIs)
+  - `widgets/` (Feature-specific UI components)
+
+### 3. 🧠 STATE MANAGEMENT & ROUTING
+- **State Management:** ONLY use `Riverpod`.
+- **Routing:** ONLY use `GoRouter`.
+- **Logic:** Business logic lives inside Riverpod `Notifier` or `AsyncNotifier` classes. 
+
+### 4. 🔀 CROSS-FEATURE LOGIC
+If an operation requires touching multiple features (e.g., deducting inventory and updating a medical record simultaneously):
+- DO NOT write this logic inside a feature provider.
+- INSTEAD, create a Service class inside `core/services/` (e.g., `FarmOperationsService`).
+- Pass Riverpod's `Ref` to this service to orchestrate multiple Repositories and invalidate necessary providers.
+
+### 5. 🎨 UI & STYLING
+- Keep the UI "Luxurious & Simple".
+- Avoid hardcoded colors or text styles. ALWAYS use `Theme.of(context)` defined in `lib/app/theme/`.
+
+### 6. 🛑 THE 5-MINUTE RULE
+If a layer, class, or file takes more than 5 minutes to justify its existence, IT MUST BE DELETED. Prioritize Simplicity and Delivery over Academic Clean Architecture.
